@@ -1,4 +1,4 @@
-import { v4 as uuidv4 } from 'uuid';
+import { randomUUID } from 'crypto';
 import { CorrelatedMessage, TransportAwareService, transportService, TransportAdapterName, CircuitBreaker } from '@spalx/transport-pkg';
 import { IAppPkg, AppRunPriority } from '@spalx/app-life-cycle-pkg';
 import { logger } from '@spalx/common-loggers-pkg';
@@ -101,7 +101,7 @@ class ServiceDiscoveryService extends TransportAwareService implements IAppPkg {
 
   private async sendActionViaTransport(action: ServiceDiscoveryAction, data: object): Promise<object> {
     const message: CorrelatedMessage = CorrelatedMessage.create(
-      uuidv4(),
+      randomUUID(),
       action,
       this.getActiveTransport(),
       data
